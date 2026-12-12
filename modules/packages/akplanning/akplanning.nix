@@ -35,19 +35,17 @@
         };
       };
 
-      texlive = pkgs.texlive.combine {
-        inherit (pkgs.texlive.pkgs)
-          collection-basic
-          collection-luatex
-          collection-latex
-          collection-latexrecommended
-          collection-latexextra
-          collection-fontsrecommended
-          collection-fontsextra
-          collection-langgerman
-          beamer
-          ;
-      };
+      texlive = pkgs.texliveSmall.withPackages (tl: [
+        tl.collection-basic
+        tl.collection-luatex
+        tl.collection-latex
+        tl.collection-latexrecommended
+        tl.collection-latexextra
+        tl.collection-fontsrecommended
+        tl.collection-fontsextra
+        tl.collection-langgerman
+        tl.beamer
+      ]);
 
       path = lib.makeBinPath [
         texlive
