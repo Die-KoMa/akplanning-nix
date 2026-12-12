@@ -41,6 +41,8 @@
             ;
         };
 
+        nativeBuildInputs = [ (python.pkgs).pyprojectVersionPatchHook ];
+
         pythonImportsCheck = [ "bootstrap_datepicker_plus.widgets" ];
 
         pythonNamespaces = [ "bootstrap_datepicker_plus" ];
